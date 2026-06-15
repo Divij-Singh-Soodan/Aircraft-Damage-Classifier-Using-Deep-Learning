@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk-Based Aircraft Damage Prevention</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="overlay-grid"></div>
+    
+    <header class="top-bar">
+        <h1>RISK-BASED <span>AIRCRAFT DAMAGE PREVENTION</span></h1>
+        <div class="sub-header">
+            <span class="badge">AI POWERED</span>
+            <p>VGG16 Neural Network & Transformer Diagnostics</p>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="panel target-panel">
+            <div class="panel-header">
+                <h2>THREAT ASSESSMENT UPLOAD</h2>
+                <div class="status-dot"></div>
+            </div>
+            
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <div id="upload-placeholder">
+                    <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    <label for="image-input" class="upload-btn">SELECT TARGET IMAGE</label>
+                    <p class="drag-text">or drag and drop chassis sector here</p>
+                </div>
+                <img id="preview" style="display: none;" alt="Target Preview">
+            </div>
+            <button id="analyze-btn" class="action-btn" disabled>INITIATE AI SCAN</button>
+        </section>
+
+        <section class="panel results-panel">
+            <div class="panel-header">
+                <h2>AI DIAGNOSTICS LOG</h2>
+                <div class="status-dot ready"></div>
+            </div>
+            
+            <div id="loading" class="hidden">
+                <div class="radar-spinner"></div>
+                <p class="loading-text">Extracting Visual Features...</p>
+            </div>
+
+            <div id="results" class="hidden terminal-box">
+                <div class="data-row alert-row">
+                    <span class="label">CLASSIFICATION:</span>
+                    <span id="res-class" class="value threat-level">-</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">CONFIDENCE METRIC:</span>
+                    <span id="res-conf" class="value metric">-</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">SYSTEM CAPTION:</span>
+                    <div id="res-caption" class="value text-block">-</div>
+                </div>
+                <div class="data-row">
+                    <span class="label">DETAILED SUMMARY:</span>
+                    <div id="res-summary" class="value text-block">-</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
